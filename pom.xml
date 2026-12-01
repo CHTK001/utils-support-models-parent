@@ -39,6 +39,9 @@
         <module>utils-support-models-onnx-bge-small-en</module>
         <module>utils-support-models-onnx-bge-small-zh</module>
         <module>utils-support-models-onnx-bge-large-zh</module>
+        <!-- ==================== 重排 / 文本审核 ONNX 模型 ==================== -->
+        <module>utils-support-models-onnx-ms-marco-minilm-l6</module>
+        <module>utils-support-models-onnx-toxic-bert</module>
         <module>utils-support-models-onnx-dinov2-small</module>
         <module>utils-support-models-onnx-mobileclip-s0</module>
         <module>utils-support-models-onnx-duguang-ocr</module>
