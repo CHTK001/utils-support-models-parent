@@ -1,0 +1,26 @@
+{#- OpenEmbed input format: one user turn with no system turn; images first, then one text item.
+    The surface form is written out exactly as in training (no newline between the role and a leading image,
+    none after the final <|im_end|>), so the tokens do not depend on the tokenizer's normalizer, which
+    transformers stopped applying in later 5.x releases. The tokenizer's post-processor appends <embedding>. -#}
+{%- for message in messages %}
+{{- '<|im_start|>' + message.role }}
+{%- if message.content is string %}
+{{- '\n' + message.content }}
+{%- else %}
+{%- for item in message.content %}
+{%- if item.type in ['image', 'image_url'] or 'image' in item or 'image_url' in item %}
+{{- '<|vision_start|><|image_pad|><|vision_end|>' }}
+{%- elif item.type in ['video', 'video_url'] or 'video' in item or 'video_url' in item %}
+{{- '\n<|video_pad|>' }}
+{%- elif item.type == 'text' or 'text' in item %}
+{{- ('\n' if loop.first else '') + item.text }}
+{%- else %}
+{{- raise_exception('Unsupported content type') }}
+{%- endif %}
+{%- endfor %}
+{%- endif %}
+{{- '<|im_end|>' }}
+{%- if not loop.last %}
+{{- '\n' }}
+{%- endif %}
+{%- endfor %}

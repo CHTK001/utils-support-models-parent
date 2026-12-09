@@ -1,0 +1,32 @@
+OpenEmbed-0.8B
+Copyright 2026 The OpenEmbed authors.
+
+The model weights in this repository (model.safetensors) are licensed under the
+Creative Commons Attribution-NonCommercial 4.0 International License (LICENSE).
+
+This repository includes, or is derived from, the following components licensed
+under the Apache License, Version 2.0:
+
+1. Qwen/Qwen3.5-0.8B-Base (Qwen team, Alibaba Cloud)
+   https://huggingface.co/Qwen/Qwen3.5-0.8B-Base, revision dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68
+   model.safetensors is fine-tuned from this model: LoRA adapters trained by the
+   OpenEmbed authors are merged into its weights.
+   License: third_party/LICENSE-Qwen3.5
+
+2. WeMM-Embedding (Tencent), https://huggingface.co/tencent/WeMM-Embedding-2B
+   Copyright (C) 2026 Tencent. Files taken from it:
+     modeling_wemm_embedding.py, tokenizer.json, tokenizer_config.json,
+     embedding_chat_template.jinja
+   Modified by the OpenEmbed authors:
+     processor_config.json (the largest image lowered from 16,777,216 to
+     8,388,608 pixels, the bound OpenEmbed was trained and evaluated with).
+   License: third_party/LICENSE-WeMM-Embedding
+
+Written by the OpenEmbed authors: chat_template.jinja (renders the input format
+of training exactly, so the tokens do not depend on the tokenizer's normalizer),
+and the Sentence Transformers files modules.json, sentence_bert_config.json,
+1_Pooling/config.json and config_sentence_transformers.json (stock modules).
+
+The two distillation teachers, Qwen3-VL-Embedding-8B (Qwen team) and
+WeMM-Embedding-9B (Tencent), are licensed under Apache-2.0. Their weights are not
+included in this repository.

@@ -125,6 +125,8 @@
         <module>utils-support-models-onnx-wemm-embedding-2b</module>
         <module>utils-support-models-onnx-wemm-embedding-4b</module>
         <module>utils-support-models-onnx-wemm-embedding-9b</module>
+        <!-- ==================== OpenEmbed 多模态嵌入 ONNX 模型 ==================== -->
+        <module>utils-support-models-onnx-openembed-0.8b</module>
         <!-- ==================== 补齐历史漏聚合成模块 ==================== -->
         <module>utils-support-models-onnx-chinese-clip-vit-h-14</module>
         <module>utils-support-models-onnx-clip-text-encoder</module>
